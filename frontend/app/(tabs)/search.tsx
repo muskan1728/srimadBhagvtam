@@ -31,7 +31,8 @@ export default function SearchScreen() {
       }
 
       const data = await response.json();
-      router.push(`/verse-detail?verseId=${data.verse_id}`);
+      console.log('Search result:', data);
+      router.push(`/verse-detail?verseId=${data.id}`);
     } catch (error) {
       console.error('Error searching:', error);
       Alert.alert('Error', 'Failed to search. Please try again.');

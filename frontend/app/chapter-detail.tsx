@@ -6,9 +6,9 @@ import { useAppContext } from '../contexts/AppContext';
 import { API_ENDPOINTS } from '../constants/api';
 
 interface Verse {
-  verse_id: number;
-  chapter_id: number;
-  verse_number: number;
+  id: number;
+  chapterId: number;
+  verseNumber: number;
   text: string;
   synonyms: string;
   translation: string;
@@ -32,6 +32,7 @@ export default function ChapterDetailScreen() {
     try {
       const response = await fetch(API_ENDPOINTS.verses(Number(chapterId)));
       const data = await response.json();
+      console.log('Fetched verses:', data);
       setVerses(data);
     } catch (error) {
       console.error('Error fetching verses:', error);
@@ -43,11 +44,11 @@ export default function ChapterDetailScreen() {
   const renderVerse = ({ item }: { item: Verse }) => (
     <TouchableOpacity
       style={[styles.verseCard, isDarkMode && styles.verseCardDark]}
-      onPress={() => router.push(`/verse-detail?verseId=${item.verse_id}`)}
+      onPress={() => router.push(`/verse-detail?verseId=${item.id}`)}
     >
       <View style={styles.verseHeader}>
         <View style={styles.verseNumberBadge}>
-          <Text style={styles.verseNumberText}>{item.verse_number}</Text>
+          <Text style={styles.verseNumberText}>{item.verseNumber}</Text>
         </View>
         <Text style={[styles.verseLabel, isDarkMode && styles.textDark]}>Verse</Text>
       </View>
@@ -84,7 +85,7 @@ export default function ChapterDetailScreen() {
       <FlatList
         data={verses}
         renderItem={renderVerse}
-        keyExtractor={(item) => item.verse_id.toString()}
+        keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.listContent}
       />
     </SafeAreaView>

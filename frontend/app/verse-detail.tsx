@@ -7,9 +7,9 @@ import { API_ENDPOINTS } from '../constants/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface Verse {
-  verse_id: number;
-  chapter_id: number;
-  verse_number: number;
+  id: number;
+  chapterId: number;
+  verseNumber: number;
   text: string;
   synonyms: string;
   translation: string;
@@ -69,7 +69,7 @@ export default function VerseDetailScreen() {
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ verse_id: Number(verseId), user_id: 'default_user' }),
+          body: JSON.stringify({ verseNumber: Number(verseId), user_id: 'default_user' }),
         });
         setIsBookmarked(true);
       }

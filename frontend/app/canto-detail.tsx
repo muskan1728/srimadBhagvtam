@@ -6,10 +6,10 @@ import { useAppContext } from '../contexts/AppContext';
 import { API_ENDPOINTS } from '../constants/api';
 
 interface Chapter {
-  chapter_id: number;
-  canto_id: number;
-  chapter_number: number;
-  chapter_name: string;
+  id: number;
+  cantoId: number;
+  chapterNumber: number;
+  chapterName: string;
 }
 
 export default function CantoDetailScreen() {
@@ -29,6 +29,7 @@ export default function CantoDetailScreen() {
     try {
       const response = await fetch(API_ENDPOINTS.chapters(Number(cantoNumber)));
       const data = await response.json();
+      console.log('Fetched chapters:', data);
       setChapters(data);
     } catch (error) {
       console.error('Error fetching chapters:', error);
@@ -40,14 +41,14 @@ export default function CantoDetailScreen() {
   const renderChapter = ({ item }: { item: Chapter }) => (
     <TouchableOpacity
       style={[styles.chapterCard, isDarkMode && styles.chapterCardDark]}
-      onPress={() => router.push(`/chapter-detail?chapterId=${item.chapter_id}`)}
+      onPress={() => router.push(`/chapter-detail?chapterId=${item.id}`)}
     >
       <View style={styles.chapterNumberBadge}>
-        <Text style={styles.chapterNumberText}>{item.chapter_number}</Text>
+        <Text style={styles.chapterNumberText}>{item.chapterNumber}</Text>
       </View>
       <View style={styles.chapterContent}>
         <Text style={[styles.chapterName, isDarkMode && styles.textDark, { fontSize: getFontSizeValue() }]}>
-          {item.chapter_name}
+          {item.chapterName}
         </Text>
         <MaterialCommunityIcons name="chevron-right" size={24} color={isDarkMode ? '#999' : '#666'} />
       </View>
@@ -73,7 +74,7 @@ export default function CantoDetailScreen() {
       <FlatList
         data={chapters}
         renderItem={renderChapter}
-        keyExtractor={(item) => item.chapter_id.toString()}
+        keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.listContent}
       />
     </SafeAreaView>

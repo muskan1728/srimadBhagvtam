@@ -7,15 +7,14 @@ import { API_ENDPOINTS } from '../../constants/api';
 import { useFocusEffect } from '@react-navigation/native';
 
 interface Verse {
-  verse_id: number;
-  chapter_id: number;
-  verse_number: number;
+  id: number;
+  chapterId: number;
+  verseNumber: number;
   text: string;
   synonyms: string;
   translation: string;
   purport: string;
 }
-
 export default function BookmarksScreen() {
   const router = useRouter();
   const { isDarkMode, getFontSizeValue } = useAppContext();
@@ -48,7 +47,7 @@ export default function BookmarksScreen() {
       <View style={styles.bookmarkHeader}>
         <MaterialCommunityIcons name="bookmark" size={20} color="#FF6B35" />
         <Text style={[styles.verseNumber, isDarkMode && styles.textDark]}>
-          Verse {item.verse_number}
+          Verse {item.verseNumber}
         </Text>
       </View>
       <Text

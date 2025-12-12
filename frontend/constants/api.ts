@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 
-const BACKEND_URL = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || process.env.EXPO_PUBLIC_BACKEND_URL || 'http://localhost:8001';
+const BACKEND_URL = 'http://127.0.0.1:8000';
 
 export const API_BASE_URL = `${BACKEND_URL}/api`;
 

@@ -1,4 +1,5 @@
-import { Text, View, StyleSheet, Image } from "react-native";
+import { Text, View, StyleSheet, Image,Pressable } from "react-native";
+import { router } from "expo-router";
 
 const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
 
@@ -11,6 +12,13 @@ export default function Index() {
         source={require("../assets/images/app-image.png")}
         style={styles.image}
       />
+
+      <Pressable
+        onPress={() => router.push("/(tabs)")}
+        style={{ position: "absolute", bottom: 40 }}
+      >
+        <Text style={{ color: "white", fontSize: 20 }}>Enter App</Text>
+      </Pressable>
     </View>
   );
 }

@@ -6,9 +6,9 @@ import { useAppContext } from '../../contexts/AppContext';
 import { API_ENDPOINTS } from '../../constants/api';
 
 interface Canto {
-  canto_id: number;
-  canto_number: number;
-  canto_title: string;
+  id: number;
+  cantoNumber: number;
+  cantotitle: string;
 }
 
 export default function HomeScreen() {
@@ -25,6 +25,7 @@ export default function HomeScreen() {
     try {
       const response = await fetch(API_ENDPOINTS.cantos);
       const data = await response.json();
+      console.log('Fetched cantos:', data);
       setCantos(data);
     } catch (error) {
       console.error('Error fetching cantos:', error);
@@ -36,17 +37,21 @@ export default function HomeScreen() {
   const renderCanto = ({ item }: { item: Canto }) => (
     <TouchableOpacity
       style={[styles.cantoCard, isDarkMode && styles.cantoCardDark]}
-      onPress={() => router.push(`/canto-detail?cantoNumber=${item.canto_number}`)}
-    >
-      <View style={styles.cantoNumberBadge}>
-        <Text style={styles.cantoNumberText}>{item.canto_number}</Text>
+      onPress={() => router.push(`/canto-detail?cantoNumber=${item.cantoNumber}`)}
+    >/
+      <Image
+        source={require("../../assets/images/app-image.png")}
+        style={styles.cardImage}
+      />
+      {/* <View style={styles.cantoNumberBadge}>
+        <Text style={styles.cantoNumberText}>{item.cantoNumber}</Text>
       </View>
       <View style={styles.cantoContent}>
         <Text style={[styles.cantoTitle, isDarkMode && styles.textDark, { fontSize: getFontSizeValue() + 2 }]}>
-          {item.canto_title}
+          {item.cantotitle}
         </Text>
         <MaterialCommunityIcons name="chevron-right" size={24} color={isDarkMode ? '#999' : '#666'} />
-      </View>
+      </View> */}
     </TouchableOpacity>
   );
 
@@ -66,8 +71,10 @@ export default function HomeScreen() {
       </View>
       <FlatList
         data={cantos}
+        numColumns={2}       // ← THIS CREATES THE GRID
+
         renderItem={renderCanto}
-        keyExtractor={(item) => item.canto_id.toString()}
+        keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.listContent}
       />
     </SafeAreaView>
@@ -150,4 +157,46 @@ const styles = StyleSheet.create({
   loader: {
     flex: 1,
   },
+  row: {
+  justifyContent: "space-between",
+  marginBottom: 16,
+},
+
+card: {
+  width: "48%",
+  backgroundColor: "#fff",
+  borderRadius: 16,
+  padding: 12,
+  alignItems: "center",
+  shadowColor: "#000",
+  shadowOpacity: 0.1,
+  shadowRadius: 4,
+  elevation: 3,
+},
+
+cardDark: {
+  backgroundColor: "#1e1e1e",
+},
+
+cardImage: {
+  width: 80,
+  height: 80,
+  borderRadius: 12,
+  marginBottom: 10,
+},
+
+cardNumber: {
+  fontSize: 14,
+  fontWeight: "bold",
+  color: "#FF6B35",
+  marginBottom: 6,
+},
+
+cardTitle: {
+  fontSize: 16,
+  fontWeight: "600",
+  textAlign: "center",
+  color: "#333",
+},
+
 });
